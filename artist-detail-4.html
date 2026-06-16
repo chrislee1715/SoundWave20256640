@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Artist Profile - SOUNDWAVE</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.5.5/css/simple-line-icons.min.css" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="css/styles.css" rel="stylesheet" />
+    </head>
+    <body id="page-top" class="artist-detail-page">
+        <a class="menu-toggle rounded" href="#"><i class="fas fa-bars"></i></a>
+        <nav id="sidebar-wrapper">
+            <ul class="sidebar-nav">
+                <li class="sidebar-brand"><a href="index.html#page-top">SOUNDWAVE</a></li>
+                <li class="sidebar-nav-item"><a href="index.html#page-top">Home</a></li>
+                <li class="sidebar-nav-item"><a href="index.html#about">About</a></li>
+                <li class="sidebar-nav-item"><a href="index.html#services">Services</a></li>
+                <li class="sidebar-nav-item"><a href="index.html#Artists">Profile</a></li>
+                <li class="sidebar-nav-item"><a href="index.html#concert">Concert</a></li>
+            </ul>
+        </nav>
+
+        <!-- Artist Profile Section -->
+        <section class="artist-detail-section">
+            <div class="container px-4 px-lg-5">
+                <div class="artist-profile-frame">
+                    <nav class="artist-detail-nav">
+                        <a class="artist-detail-brand" href="index.html#page-top">SoundWave</a>
+                        <div class="artist-detail-links">
+                            <a href="index.html#page-top">Home</a>
+                            <a href="index.html#about">About</a>
+                            <a href="index.html#services">Service</a>
+                            <a href="index.html#Artists">Profile</a>
+                            <a href="index.html#concert">Concert</a>
+                        </div>
+                    </nav>
+
+                    <div class="artist-profile-panel">
+                        <a class="artist-back-to-artists" href="index.html#Artists">Back to Artists</a>
+                        <div class="artist-detail-header mb-4">
+                            <h1 id="artist-page-title" class="mb-0">Artist Profile</h1>
+                        </div>
+
+                        <div class="artist-banner mb-4">
+                            <img id="banner-image" class="img-fluid" src="assets/img/portfolio-1.jpg" alt="Banner" />
+                        </div>
+
+                        <div class="artist-profile-layout mb-4">
+                            <aside class="artist-profile-side">
+                                <div class="artist-profile-image-container mb-3">
+                                    <img id="profile-image" class="img-fluid" src="assets/img/portfolio-1.jpg" alt="Profile" />
+                                </div>
+                                <div class="artist-social-icons">
+                                    <a href="https://www.youtube.com/channel/UCrDa_5OU-rhvXqWlPx5hgKQ" class="social-icon-link">
+                                        <i class="fab fa-youtube"></i>
+                                    </a>
+                                    <a href="https://www.instagram.com/hanr0r0/" class="social-icon-link">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                </div>
+                            </aside>
+
+                            <div class="artist-description-box">
+                                <h3 id="artist-name" class="artist-name-title mb-3">Hanroro</h3>
+                                <p id="artist-description-text" class="artist-description-lead">
+                                    사랑받고 싶다면 사랑을 먼저하라
+                                </p>
+                            </div>
+                        <a class="artist-scroll-down" href="discography.html" aria-label="Open discography page">Discography</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const artistDetail = localStorage.getItem('artistDetail');
+
+                if (artistDetail) {
+                    const artist = JSON.parse(artistDetail);
+                    document.getElementById('artist-page-title').textContent = 'Artist Profile - ' + artist.title;
+                    document.getElementById('artist-name').textContent = artist.title;
+                    document.getElementById('artist-description-text').textContent = artist.detailDescription || '아티스트 상세 소개글을 입력해 주세요.';
+                    document.getElementById('profile-image').src = artist.profileImage || artist.image;
+                    document.getElementById('banner-image').src = artist.bannerImage || artist.image;
+                }
+            });
+        </script>
+        
+    </body>
+</html>

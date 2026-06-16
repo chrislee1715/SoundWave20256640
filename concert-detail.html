@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Concert Detail - SOUNDWAVE</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.5.5/css/simple-line-icons.min.css" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="css/styles.css" rel="stylesheet" />
+    </head>
+    <body id="page-top">
+        <a class="menu-toggle rounded" href="#"><i class="fas fa-bars"></i></a>
+        <nav id="sidebar-wrapper">
+            <ul class="sidebar-nav">
+                <li class="sidebar-brand"><a href="index.html#page-top">SOUNDWAVE</a></li>
+                <li class="sidebar-nav-item"><a href="index.html#page-top">Home</a></li>
+                <li class="sidebar-nav-item"><a href="index.html#about">About</a></li>
+                <li class="sidebar-nav-item"><a href="index.html#services">Services</a></li>
+                <li class="sidebar-nav-item"><a href="index.html#Artists">Artists</a></li>
+                <li class="sidebar-nav-item"><a href="index.html#concert">Concert</a></li>
+            </ul>
+        </nav>
+
+        <section class="concert-detail-section">
+            <div class="container px-4 px-lg-5">
+                <div class="concert-detail-card">
+                    <a class="concert-back-link" href="index.html#concert">Back to Calendar</a>
+                    <div class="concert-detail-grid">
+                        <div class="concert-detail-hero">
+                            <img id="concert-image" src="assets/img/bg-callout.jpg" alt="Concert image" />
+                        </div>
+                        <div class="concert-detail-info">
+                            <p id="concert-label" class="concert-detail-label">Concert</p>
+                            <h1 id="concert-title">Concert Detail</h1>
+                            <p id="concert-description" class="concert-detail-description"></p>
+                            <div class="concert-detail-extra-info">
+                                <h2>Info</h2>
+                                <p id="concert-info"></p>
+                            </div>
+                            <dl class="concert-meta-list">
+                                <div>
+                                    <dt>Date</dt>
+                                    <dd id="concert-date"></dd>
+                                </div>
+                                <div>
+                                    <dt>Venue</dt>
+                                    <dd id="concert-venue"></dd>
+                                </div>
+                                <div>
+                                    <dt>Lineup</dt>
+                                    <dd id="concert-lineup"></dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer text-center">
+            <div class="container px-4 px-lg-5">
+                <ul class="list-inline mb-5">
+                    <li class="list-inline-item">
+                        <a class="social-link rounded-circle text-white mr-3" href="#!"><i class="icon-social-facebook"></i></a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a class="social-link rounded-circle text-white mr-3" href="#!"><i class="icon-social-twitter"></i></a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a class="social-link rounded-circle text-white" href="#!"><i class="icon-social-github"></i></a>
+                    </li>
+                </ul>
+                <p class="text-muted small mb-0"> 서울캠퍼스 06974 서울특별시 동작구 흑석로 84 TEL.02-820-5114~6114 FAX.02-812-5384<br>다빈치캠퍼스 17546 경기도 안성시 대덕면 서동대로 4726 TEL.031-670-3114~4114 FAX.02-812-5384<br>Copyright &copy; Your Website 20256640 All Rights Reserved.</p>
+            </div>
+        </footer>
+
+        <a class="scroll-to-top rounded" href="#page-top"><i class="fas fa-angle-up"></i></a>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/scripts.js"></script>
+        <script>
+            const concerts = {
+                'belle-foret': {
+                    title: '2026 Belle Foret',
+                    label: 'Festival',
+                    date: '2026 / 6 / 6-7',
+                    venue: '벨포레리조트 모포아레나',
+                    lineup: '크라잉넛, 쏜애플, 원위, 극동아시아타이거즈, 드래곤포니, 까치산, 레이턴시',
+                    image: 'assets/img/belleforet.png',
+                    description: '숲과 야외 무대를 배경으로 여러 인디 아티스트의 라이브를 만나는 페스티벌 일정입니다.',
+                    info: '티켓: 1일권 99,000원 / 양일권 165,000원. 예매처와 입장 시간은 공식 안내를 확인해 주세요.'
+                },
+                'nell-redoar': {
+                    title: 'Nell X Redoar',
+                    label: 'Live Concert',
+                    date: '2026 / 6 / 12',
+                    venue: '올림픽 홀',
+                    lineup: '넬(Nell), 리도어(redoor)',
+                    image: 'assets/img/nellredoor.png',
+                    description: '섬세한 사운드와 몰입감 있는 무대를 중심으로 구성된 단독 공연입니다.',
+                    info: '티켓: R석 132,000원 / S석 110,000원. 공연 시작 1시간 전부터 현장 수령 가능합니다.'
+                },
+                'nobrain-yeoncheon': {
+                    title: '노브레인',
+                    label: 'Regional Concert',
+                    date: '2026 / 6 / 13',
+                    venue: '난지 한강 공원 일대',
+                    lineup: '노브레인',
+                    image: 'assets/img/nobrain.png',
+                    description: '지역 야외 무대에서 펼쳐지는 에너지 있는 밴드 라이브 공연입니다.',
+                    info: '티켓: 전석 55,000원. 야외 공연으로 우천 시 현장 운영 공지가 변경될 수 있습니다.'
+                },
+                'seoul-park-music': {
+                    title: '2026 서울 파크 뮤직',
+                    label: 'Festival',
+                    date: '2026 / 6 / 20',
+                    venue: '올림픽 공원 88잔디 마당',
+                    lineup: '잔나비, 실리카겔, 기현, 씨엔블루 등',
+                    image: 'assets/img/seoulpark.png',
+                    description: '도심 속 공원에서 즐기는 여름 음악 페스티벌입니다.',
+                    info: '티켓: 일일권 121,000원부터. 돗자리존, 스탠딩존 등 구역별 안내를 확인해 주세요.'
+                },
+                'seoul-jazz': {
+                    title: '2026 서울 재즈 페스티벌',
+                    label: 'Festival',
+                    date: '2026 / 6 / 21',
+                    venue: '올림픽 공원 88잔디 마당',
+                    lineup: '태버, 씨엔블루, 장범준, 지바노프 등',
+                    image: 'assets/img/seouljazz.png',
+                    description: '재즈, 인디, 팝을 넘나드는 아티스트가 모이는 페스티벌 일정입니다.',
+                    info: '티켓: 일일권 143,000원부터. 일부 스테이지는 입장 제한이 있을 수 있습니다.'
+                }
+            };
+
+            const params = new URLSearchParams(window.location.search);
+            const concert = concerts[params.get('event')] || concerts['belle-foret'];
+
+            document.getElementById('concert-title').textContent = concert.title;
+            document.getElementById('concert-label').textContent = concert.label;
+            document.getElementById('concert-date').textContent = concert.date;
+            document.getElementById('concert-venue').textContent = concert.venue;
+            document.getElementById('concert-lineup').textContent = concert.lineup;
+            document.getElementById('concert-description').textContent = concert.description;
+            document.getElementById('concert-info').textContent = concert.info;
+            document.getElementById('concert-image').src = concert.image;
+            document.getElementById('concert-image').alt = concert.title;
+        </script>
+    </body>
+</html>

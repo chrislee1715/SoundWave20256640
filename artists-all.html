@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>All Artists - SOUNDWAVE</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.5.5/css/simple-line-icons.min.css" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="css/styles.css" rel="stylesheet" />
+    </head>
+    <body id="page-top">
+        <a class="menu-toggle rounded" href="#"><i class="fas fa-bars"></i></a>
+        <nav id="sidebar-wrapper">
+            <ul class="sidebar-nav">
+                <li class="sidebar-brand"><a href="index.html#page-top">SOUNDWAVE</a></li>
+                <li class="sidebar-nav-item"><a href="index.html#page-top">Home</a></li>
+                <li class="sidebar-nav-item"><a href="index.html#about">About</a></li>
+                <li class="sidebar-nav-item"><a href="index.html#services">Services</a></li>
+                <li class="sidebar-nav-item"><a href="index.html#Artists">Artists</a></li>
+                <li class="sidebar-nav-item"><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <header class="masthead2 d-flex align-items-center">
+            <div class="container px-4 px-lg-5 text-center">
+                <h1 class="mb-1">ALL ARTISTS</h1>
+                <p class="lead mb-5">Explore our complete collection of featured artists</p>
+                <a href="index.html#Artists" class="btn btn-light btn-sm">← Back to Home</a>
+            </div>
+        </header>
+
+        <section class="content-section">
+            <div class="container px-4 px-lg-5">
+                <div id="all-artists-grid" class="row gx-0">
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer text-center">
+            <div class="container px-4 px-lg-5">
+                <ul class="list-inline mb-5">
+                    <li class="list-inline-item">
+                        <a class="social-link rounded-circle text-white mr-3" href="#!"><i class="icon-social-facebook"></i></a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a class="social-link rounded-circle text-white mr-3" href="#!"><i class="icon-social-twitter"></i></a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a class="social-link rounded-circle text-white" href="#!"><i class="icon-social-github"></i></a>
+                    </li>
+                </ul>
+                <p class="text-muted small mb-0">Copyright &copy; Your Website 2023</p>
+            </div>
+        </footer>
+
+        <a class="scroll-to-top rounded" href="#page-top"><i class="fas fa-angle-up"></i></a>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/scripts.js"></script>
+        <script>
+            window.addEventListener('DOMContentLoaded', event => {
+                const artists = [
+                    { title: 'Jannabi', description: '안녕하세요 저희는 그룹사운드 잔나비입니다.', image: 'assets/img/Jannabi.png' },
+                    { title: 'Silica Gel', description: '새롭고 용감한 사운드(Brave New Sound)', image: 'assets/img/SilicaGel.png' },
+                    { title: 'WavetoEarth', description: '언젠가 우리가 흐름이 되어보자', image: 'assets/img/WavetoEarth.png' },
+                    { title: 'Hanroro', description: '사랑받고 싶다면 사랑을 먼저하라', image: 'assets/img/Hanroro.png' },
+                    { title: 'Hyukoh', description: '사람들과 밴드 스스로에 의해 자연스럽게 정해질 것', image: 'assets/img/Hyukoh.png' },
+                    { title: 'SURL', description: '비로소 발화된 Young & Alive,경계 없는 움직임 SURL', image: 'assets/img/SURL.png' },
+                    { title: 'ADOY', description: 'YODA!', image: 'assets/img/ADOY.png' },
+                    { title: 'The Volunteers', description: '거칠고 선명한 기타 사운드의 에너지', image: 'assets/img/The Volunteers.png' },
+                    { title: 'Damons Year', description: '담백한 질감으로 번지는 밴드 사운드', image: 'assets/img/Damons Year.png' },
+                    { title: 'Meaningful Stone', description: '섬세한 노랫말과 따뜻한 멜로디', image: 'assets/img/Meaningful Stone.png' },
+                    { title: 'Glen Check', description: '전자음과 록의 리듬을 넘나드는 팀', image: 'assets/img/Glen Check.png' },
+                    { title: 'Se So Neon', description: '자유로운 감각으로 확장되는 사운드', image: 'assets/img/Se So Neon.png' },
+                    { title: 'Lacuna', description: '청량한 무드와 선명한 밴드 컬러', image: 'assets/img/Lacuna.png' },
+                    { title: '92914', description: '잔잔하게 흐르는 도시의 감정', image: 'assets/img/92914.png' },
+                    { title: 'Car the garden', description: '개성 있는 보컬과 깊은 무드', image: 'assets/img/CartheGarden.png' },
+                    { title: 'Nerd Connection', description: '선명한 멜로디와 단단한 라이브감', image: 'assets/img/Nerd Connection.png' }
+                ];
+
+                const grid = document.getElementById('all-artists-grid');
+                grid.innerHTML = '';
+                
+                artists.forEach((artist, index) => {
+                    const artistHTML = `
+                        <div class="col-lg-3 col-md-6 mb-0">
+                            <a class="portfolio-item" href="javascript:void(0);" data-index="${index}">
+                                <div class="caption">
+                                    <div class="caption-content">
+                                        <div class="h2">${artist.title}</div>
+                                        <p class="mb-0">${artist.description}</p>
+                                    </div>
+                                </div>
+                                <img class="img-fluid" src="${artist.image}" alt="..." />
+                            </a>
+                        </div>
+                    `;
+                    grid.innerHTML += artistHTML;
+                });
+
+                const portfolioItems = document.querySelectorAll('#all-artists-grid .portfolio-item');
+                portfolioItems.forEach((item) => {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+                    });
+                });
+            });
+        </script>
+    </body>
+</html>

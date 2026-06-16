@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Discography - SOUNDWAVE</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.5.5/css/simple-line-icons.min.css" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="css/styles.css" rel="stylesheet" />
+    </head>
+    <body id="page-top" class="discography-page">
+        <section class="discography-page-section">
+            <div class="discography-page-frame">
+                <nav class="artist-detail-nav">
+                    <a class="artist-detail-brand" href="index.html#page-top">SoundWave</a>
+                    <div class="artist-detail-links">
+                        <a href="index.html#page-top">Home</a>
+                        <a href="index.html#about">About</a>
+                        <a href="index.html#services">Service</a>
+                        <a href="index.html#Artists">Profile</a>
+                        <a href="index.html#concert">Concert</a>
+                    </div>
+                </nav>
+
+                <div class="discography-page-content">
+                    <div class="discography-page-header">
+                        <div class="discography-back-actions">
+                            <a id="back-to-profile" class="discography-back-link" href="artist-detail-1.html">Back to Profile</a>
+                        </div>
+                        <h1 id="discography-title">Discography</h1>
+                    </div>
+
+                    <div class="discography-slider-window">
+                        <button class="slider-btn slider-btn-prev" id="prev-btn" aria-label="Previous albums">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+
+                        <div class="discography-album-track" id="discography-track"></div>
+
+                        <button class="slider-btn slider-btn-next" id="next-btn" aria-label="Next albums">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="pagination-dots text-center mt-4" id="discography-dots"></div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const artistDetail = JSON.parse(localStorage.getItem('artistDetail') || '{}');
+                const artistIndex = Number(localStorage.getItem('artistIndex') || 0);
+                const artists = ['Jannabi', 'Sillica Gel', 'WavetoEarth', 'Hanroro', 'Hyukoh', 'SURL', 'ADOY'];
+                const title = artistDetail.title || artists[artistIndex] || artists[0];
+                const detailPage = 'artist-detail-' + (artistIndex + 1) + '.html';
+
+                const albumData = [
+
+                    [
+                        { image: 'assets/img/jannabialbum(1).png', title: '전설', date: '2019.03' },
+                        { image: 'assets/img/jannabialbum(2).png', title: '환상의 나라', date: '2021.07' },
+                        { image: 'assets/img/jannabialbum(3).png', title: 'Monkey Hotel', date: '2016.08' },
+                        { image: 'assets/img/jannabialbum(4).png', title: '소곡집 II : 초록을거머쥔우리는 (EP)', date: '2023.06' },
+                        { image: 'assets/img/jannabialbum(5).png', title: 'Sound of Music Pt.1', date: '2025.05' },
+                        { image: 'assets/img/jannabialbum(6).png', title: '소곡집 I (EP)', date: '2021.07' },
+                        { image: 'assets/img/jannabialbum(7).png', title: 'Sound of Music Pt.2', date: '2025.10' },
+                        { image: 'assets/img/jannabialbum(8).png', title: '사옵뮤 외전: 여름방학 에디션!', date: '2025.07' },
+                        { image: 'assets/img/jannabialbum(9).png', title: 'See Your Eyes', date: '2014.12' },
+                        { image: 'assets/img/jannabialbum(10).png', title: '로켓트', date: '2014.04' },
+                        { image: 'assets/img/jannabialbum(11).png', title: '봉춤을 추네', date: '2014.08' },
+                        { image: 'assets/img/jannabialbum(12).png', title: 'November Rain', date: '2014.10' }
+                    ],
+                    [
+                        { image: 'assets/img/SilicaGelalbum(1).png', title: '실리카겔', date: '2016.10' },
+                        { image: 'assets/img/SilicaGelalbum(2).png', title: 'POWER ANDRE 99', date: '2023.12' },
+                        { image: 'assets/img/SilicaGelalbum(3).png', title: 'Ballad of You', date: '2015.08' },
+                        { image: 'assets/img/SilicaGelalbum(4).png', title: 'NO PAIN (single)', date: '2022.08' },
+                        { image: 'assets/img/SilicaGelalbum(5).png', title: 'Mercurial (single)', date: '2023.03' },
+                        { image: 'assets/img/SilicaGelalbum(6).png', title: 'Tik Tak Tok (single)', date: '2023.08' },
+                        { image: 'assets/img/SilicaGelalbum(7).png', title: 'SiO2.nH2O', date: '2017.11' },
+                        { image: 'assets/img/SilicaGelalbum(8).png', title: 'Machine Boy', date: '2023.04' },
+                        { image: 'assets/img/SilicaGelalbum(9).png', title: '두 개의 달', date: '2016.02' },
+                        { image: 'assets/img/SilicaGelalbum(10).png', title: 'Sister', date: '2016.09' },
+                        { image: 'assets/img/SilicaGelalbum(11).png', title: 'SPACE ANGEL', date: '2017.02' },
+                        { image: 'assets/img/SilicaGelalbum(12).png', title: 'Kyo181', date: '2020.08' }
+                    ],
+                    [
+                        { image: 'assets/img/WavetoEarthalbum(1).png', title: '0.1 flaws and all.', date: '2023.04' },
+                        { image: 'assets/img/WavetoEarthalbum(2).png', title: 'summer flows 0.02', date: '2020.08' },
+                        { image: 'assets/img/WavetoEarthalbum(3).png', title: 'wave 0.01', date: '2020.01' },
+                        { image: 'assets/img/WavetoEarthalbum(4).png', title: 'play with earth! 0.03', date: '2022.05' },
+                        { image: 'assets/img/WavetoEarthalbum(5).png', title: 'nouvelle vague', date: '2024.09' },
+                        { image: 'assets/img/WavetoEarthalbum(6).png', title: 'daisy.', date: '2021.05' },
+                        { image: 'assets/img/WavetoEarthalbum(7).png', title: 'light', date: '2019.11' },
+                        { image: 'assets/img/WavetoEarthalbum(8).png', title: 'surf.', date: '2020.07' },
+                        { image: 'assets/img/WavetoEarthalbum(9).png', title: 'pueblo', date: '2020.12' },
+                        { image: 'assets/img/WavetoEarthalbum(10).png', title: 'nouvelle vague', date: '2021.11' },
+                        { image: 'assets/img/WavetoEarthalbum(11).png', title: 'calla', date: '2022.06' },
+                        { image: 'assets/img/WavetoEarthalbum(12).png', title: 'dried flower', date: '2022.10' }
+                    ],
+                    [
+                        { image: 'assets/img/Hanroroalbum(7).png', title: '입춘', date: '2022.03' },
+                        { image: 'assets/img/Hanroroalbum(2).png', title: '집', date: '2022.08' },
+                        { image: 'assets/img/Hanroroalbum(13).png', title: '자처', date: '2023.04' },
+                        { image: 'assets/img/Hanroroalbum(9).png', title: '정류장', date: '2023.01' },
+                        { image: 'assets/img/Hanroroalbum(8).png', title: '이상비행', date: '2023.02' },
+                        { image: 'assets/img/Hanroroalbum(3).png', title: '자몽살구클럽', date: '2025.08' },
+                        { image: 'assets/img/Hanroroalbum(5).png', title: '비틀비틀짝짜쿵', date: '2021.05' },
+                        { image: 'assets/img/Hanroroalbum(10).png', title: '하루살이', date: '2023.12' },
+                        { image: 'assets/img/Hanroroalbum(11).png', title: '먹이사슬', date: '2022.08' },
+                        { image: 'assets/img/Hanroroalbum(12).png', title: '나침반', date: '2024.10' }
+                    ],
+                    [
+                        { image: 'assets/img/Hyukohalbum(1).png', title: '20', date: '2014.09' },
+                        { image: 'assets/img/Hyukohalbum(2).png', title: '22', date: '2015.05' },
+                        { image: 'assets/img/Hyukohalbum(3).png', title: '23', date: '2017.04' },
+                        { image: 'assets/img/Hyukohalbum(4).png', title: '24 : How to find true love and happiness', date: '2018.05' },
+                        { image: 'assets/img/Hyukohalbum(5).png', title: 'through love', date: '2020.01' },
+                        { image: 'assets/img/Hyukohalbum(6).png', title: 'AAA', date: '2024.07' }
+                    ],
+                    [
+                        { image: 'assets/img/SURLalbum(1).png', title: 'of us', date: '2019.05' },
+                        { image: 'assets/img/SURLalbum(2).png', title: 'Aren’t You?', date: '2018.12' },
+                        { image: 'assets/img/SURLalbum(3).png', title: 'I Know', date: '2019.10' },
+                        { image: 'assets/img/SURLalbum(4).png', title: 'XYRUP', date: '2024.10' },
+                        { image: 'assets/img/SURLalbum(5).png', title: 'Cilla', date: '2019.04' },
+                        { image: 'assets/img/SURLalbum(6).png', title: 'Ferris Wheel', date: '2020.03' },
+                        { image: 'assets/img/SURLalbum(7).png', title: 'Dont say no', date: '2020.08' },
+                        { image: 'assets/img/SURLalbum(8).png', title: '내 옆', date: '2021.07' },
+                        { image: 'assets/img/SURLalbum(9).png', title: '한바퀴', date: '2022.04' },
+                        { image: 'assets/img/SURLalbum(10).png', title: 'HYPNOSIS', date: '2024.03' }
+
+                    ],
+                    [
+                        { image: 'assets/img/ADOYalbum(1).png', title: 'YOUNG', date: '2018.05' },
+                        { image: 'assets/img/ADOYalbum(2).png', title: 'POOL', date: '2019.10' },
+                        { image: 'assets/img/ADOYalbum(3).png', title: 'Baby', date: '2021.07' },
+                        { image: 'assets/img/ADOYalbum(4).png', title: 'CATNIP', date: '2017.10' },
+                        { image: 'assets/img/ADOYalbum(5).png', title: 'LOVE', date: '2018.06' },
+                        { image: 'assets/img/ADOYalbum(6).png', title: 'her', date: '2021.08' },
+                        { image: 'assets/img/ADOYalbum(7).png', title: 'VIVID', date: '2019.11' }
+            ]
+                ];
+
+                const sourceAlbums = albumData[artistIndex] || albumData[0];
+                const albums = sourceAlbums;
+                const track = document.getElementById('discography-track');
+                const dots = document.getElementById('discography-dots');
+                const itemsPerSlide = 8;
+                const totalSlides = Math.ceil(albums.length / itemsPerSlide);
+                let currentSlide = 0;
+                let autoSlideTimer;
+
+                document.getElementById('discography-title').textContent = title + '의 디스코그래피';
+                document.getElementById('back-to-profile').href = detailPage;
+
+                albums.forEach(function(album) {
+                    const item = document.createElement('div');
+                    item.className = 'album-item';
+                    item.innerHTML = '<div class="album-cover"><img src="' + album.image + '" alt="' + album.title + '" /></div><h5>' + album.title + '</h5><p class="small text-muted">' + album.date + '</p>';
+                    track.appendChild(item);
+                });
+
+                for (let i = 0; i < totalSlides; i++) {
+                    const dot = document.createElement('span');
+                    dot.className = 'dot' + (i === 0 ? ' active' : '');
+                    dot.addEventListener('click', function() {
+                        currentSlide = i;
+                        updateSlider();
+                        restartAutoSlide();
+                    });
+                    dots.appendChild(dot);
+                }
+
+                if (totalSlides <= 1) {
+                    document.getElementById('prev-btn').style.display = 'none';
+                    document.getElementById('next-btn').style.display = 'none';
+                    dots.style.display = 'none';
+                }
+
+                function updateSlider() {
+                    const trackStyles = window.getComputedStyle(track);
+                    const columnGap = parseFloat(trackStyles.columnGap || trackStyles.gap) || 0;
+                    const firstItem = track.querySelector('.album-item');
+                    const itemWidth = firstItem ? firstItem.getBoundingClientRect().width : 0;
+                    const visibleColumns = window.matchMedia('(max-width: 768px)').matches ? 2 : 4;
+                    const totalColumns = Math.ceil(albums.length / 2);
+                    const maxShift = Math.max(0, (itemWidth + columnGap) * (totalColumns - visibleColumns));
+                    const slideDistance = totalSlides > 1 ? maxShift / (totalSlides - 1) : 0;
+                    track.style.transform = 'translateX(-' + (slideDistance * currentSlide) + 'px)';
+                    dots.querySelectorAll('.dot').forEach(function(dot, index) {
+                        dot.classList.toggle('active', index === currentSlide);
+                    });
+                }
+
+                function nextSlide() {
+                    currentSlide = (currentSlide + 1) % totalSlides;
+                    updateSlider();
+                }
+
+                function prevSlide() {
+                    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                    updateSlider();
+                }
+
+                function restartAutoSlide() {
+                    clearInterval(autoSlideTimer);
+                    if (totalSlides > 1) {
+                        autoSlideTimer = setInterval(nextSlide, 3000);
+                    }
+                }
+
+                document.getElementById('next-btn').addEventListener('click', function() {
+                    nextSlide();
+                    restartAutoSlide();
+                });
+
+                document.getElementById('prev-btn').addEventListener('click', function() {
+                    prevSlide();
+                    restartAutoSlide();
+                });
+
+                window.addEventListener('resize', updateSlider);
+                updateSlider();
+                restartAutoSlide();
+            });
+        </script>
+    </body>
+</html>
